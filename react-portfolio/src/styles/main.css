@@ -126,19 +126,25 @@ main { position: relative; z-index: 1; }
 .name-mascot {
   display: inline-grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  vertical-align: .06em;
-  color: var(--accent);
+  width: 32px;
+  height: 32px;
+  vertical-align: -.14em;
 }
 .name-mascot svg { transform-origin: center 85%; }
 @media (prefers-reduced-motion: no-preference) {
   .name-mascot { animation: mascot-step 700ms 280ms both; }
   .name-mascot:hover svg { animation: mascot-step 700ms infinite; }
+  .name-mascot:hover .mascot-foot { animation: mascot-footstep 700ms steps(1) infinite; }
+  .name-mascot:hover .mascot-foot-right { animation-delay: -350ms; }
 }
 @keyframes mascot-step {
   0%, 100% { transform: none; }
   25% { transform: translate(-1px, -3px) rotate(-13deg); }
   50% { transform: translateY(1px); }
   75% { transform: translate(1px, -3px) rotate(13deg); }
+}
+
+@keyframes mascot-footstep {
+  25% { transform: translateY(-2px); }
+  50% { transform: none; }
 }

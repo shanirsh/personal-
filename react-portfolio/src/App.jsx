@@ -26,9 +26,16 @@ export default function App() {
       <div className="header-copy">
         <h1>Shan Irshad{' '}
           <span className="name-mascot" aria-hidden="true">
-            <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
-              <path d="M4 8V5h12v9H4V8Zm6-3V2m-6 8H2m14 0h2M6 14v3H4m10-3v3h2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M7 9h.1m5.8 0h.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            <svg viewBox="0 0 24 24" width="32" height="32" shapeRendering="crispEdges">
+              <path fill="#c98646" d="M11 1h3v3h-3z" />
+              <path fill="#283a35" d="M12 4h1v2h5v2h2v3h2v3h-2v4h-3v2H7v-2H4v-4H2v-3h2V8h2V6h6z" />
+              <path fill="#729781" d="M7 7h10v2h2v8h-3v2H8v-2H5V9h2z" />
+              <path fill="#b9ce9b" d="M7 8h10v2H7zm-1 2h2v4H6z" />
+              <path fill="#374f48" d="M9 10h8v6H8v-5h1z" />
+              <path fill="#f8e5af" d="M10 12h2v2h-2zm4 0h2v2h-2z" />
+              <path fill="#dc9d66" d="M5 14h2v1H5zm12 0h2v1h-2z" />
+              <path className="mascot-foot mascot-foot-left" fill="#283a35" d="M7 19h3v3H5v-2h2z" />
+              <path className="mascot-foot mascot-foot-right" fill="#283a35" d="M14 19h3v1h2v2h-5z" />
             </svg>
           </span>
         </h1>
