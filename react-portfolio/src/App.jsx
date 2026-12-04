@@ -26,15 +26,16 @@ export default function App() {
       </div>
       <div className="header-copy">
         <h1 className={birdDeparted ? "bird-departed" : undefined} onMouseEnter={() => setBirdDeparted(true)}>Shan Irsha<span className="bird-perch">d
-          <svg className="name-bird" viewBox="0 0 20 16" width="20" height="16" aria-hidden="true">
-            <path className="bird-flight-wing bird-far-wing" fill="#46525b" d="M11 9 9 6 10 3 13 0 14 4 13 7z" />
-            <path fill="#202428" d="M1 13 6.5 9Q8 6.5 13 6l3 1c0 3.5-2.5 6-6 6H7l-5 1 .8-1.5Z" />
-            <path className="bird-folded-wing" fill="#3c4851" d="M6 11c1-2.6 3.1-4 6.2-3.3 0 2.2-2.7 3.7-6.2 3.3Z" />
-            <path className="bird-flight-wing bird-near-wing" fill="#252b31" d="M12 8 9 4 5 2 0 1l1 3 2 1v2l3 1 1 2 3 1z" />
+          <svg className="name-bird" viewBox="0 0 20 16" width="20" height="16" shapeRendering="crispEdges" aria-hidden="true">
+            <path className="bird-flight-wing bird-far-wing" fill="#46525b" d="M10 9V5h1V3h1V1h2v5h-1v3z" />
+            <path fill="#202428" d="M1 13v-2h2v-1h2V9h2V8h2V7h7v3h-1v2h-2v1H7v-1H4v1z" />
+            <path className="bird-folded-wing" fill="#3c4851" d="M6 10h2V9h2V8h3v2h-2v1H6z" />
+            <path className="bird-flight-wing bird-near-wing" fill="#252b31" d="M12 9h-2v2H7V9H5V7H3V5H1V2h3v1h2v1h2v2h2v1h2z" />
             <path className="bird-feet" fill="#554d43" d="M9 12h1v3H8v-1h1zm4 0h1v3h-2v-1h1z" />
             <g className="bird-head">
-              <path fill="#202428" d="M11 7c0-3 1-4.7 3.4-4.7 1.6 0 2.7.9 3 2.1L20 5.6l-2.9.9C16.8 8 15.4 9 13 9Z" />
-              <circle cx="15.8" cy="4.4" r=".55" fill="#e6dac1" />
+              <path fill="#202428" d="M11 8V5h1V3h4v1h1v1h3v1h-3v2h-2v1h-3V8z" />
+              <path className="bird-jaw" fill="#303a41" d="M16 6h3v1h-3z" />
+              <path className="bird-eye" fill="#e6dac1" d="M15 4h1v1h-1z" />
             </g>
           </svg>
         </span></h1>

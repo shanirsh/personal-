@@ -147,6 +147,32 @@ main { position: relative; z-index: 1; }
   }
   .bird-departed .bird-far-wing { animation-delay: 280ms, 385ms; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  h1:not(.bird-departed) .bird-head {
+    transform-origin: 14px 7px;
+    animation: bird-look-around 6s steps(1, end) infinite;
+  }
+  h1:not(.bird-departed) .bird-jaw {
+    animation: bird-caw 6s steps(1, end) infinite;
+  }
+  h1:not(.bird-departed) .bird-eye {
+    animation: bird-blink 6s steps(1, end) infinite;
+  }
+}
+@keyframes bird-look-around {
+  24%, 68% { transform: translateY(-1px) rotate(-9deg); }
+  34% { transform: none; }
+  71%, 75% { transform: translateY(-2px) rotate(-17deg); }
+  77% { transform: none; }
+}
+@keyframes bird-caw {
+  71%, 75% { transform: translateY(2px); }
+  73%, 77% { transform: none; }
+}
+@keyframes bird-blink {
+  38%, 81% { opacity: 0; }
+  40%, 83% { opacity: 1; }
+}
 @keyframes bird-glance {
   20%, 80% { transform: rotate(-16deg) scaleX(.8); }
   90% { transform: none; }
