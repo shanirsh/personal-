@@ -28,6 +28,17 @@ body::before {
   opacity: .022;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23292824' filter='url(%23grain)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
 }
+/* A broad shift in warm light makes the paper motion readable at a glance. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -18%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 25% 22%, #dfb99580, transparent 53%),
+    radial-gradient(ellipse at 79% 75%, #a9bca575, transparent 54%);
+}
 ::selection { color: var(--primary); background: var(--border); }
 main { max-width: 790px; margin: 80px auto 58px; padding: 0 32px; }
 header { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: start; gap: 34px; }
@@ -90,6 +101,10 @@ footer { display: flex; gap: 25px; margin-top: 34px; padding-top: 25px; border-t
   .connect-links { column-gap: 22px; }
 }
 .portrait-ready { opacity: 1; }
+@keyframes paper-light {
+  from { transform: translate3d(-12%, -8%, 0); }
+  to { transform: translate3d(12%, 9%, 0); }
+}
 @keyframes paper-drift {
   from { transform: translate3d(-10px, -6px, 0); }
   to { transform: translate3d(10px, 6px, 0); }
@@ -99,6 +114,7 @@ footer { display: flex; gap: 25px; margin-top: 34px; padding-top: 25px; border-t
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  body::after { animation: paper-light 6s linear infinite alternate; }
   body::before { animation: paper-drift 36s ease-in-out infinite alternate; }
   .header-copy, main > section { animation: page-arrive 420ms ease-out both; }
   .portrait { transition: opacity 420ms ease-out; }
