@@ -123,15 +123,48 @@ main { position: relative; z-index: 1; }
   main { margin-top: 24px; }
 }
 
-.name-mark {
-  margin-inline-start: 4px;
-  vertical-align: .13em;
-  color: var(--accent);
+.bird-perch { position: relative; }
+.name-bird {
+  position: absolute;
+  /* Align the sprite’s feet with the ascender, inside the letter spacing. */
+  left: calc(.46em - 11px);
+  bottom: calc(76% - 1px);
+  pointer-events: none;
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  h1:hover .name-mark { animation: mark-turn 360ms ease-out; }
+.bird-flight-wing { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .bird-departed .bird-head {
+    transform-origin: 14px 7px;
+    animation: bird-glance 280ms steps(1);
+  }
+  .bird-departed .name-bird { animation: bird-takeoff 1200ms linear 280ms forwards; }
+  .bird-departed .bird-folded-wing,  .bird-departed .bird-feet {
+    animation: bird-tuck 1400ms steps(1) 280ms;
+  }
+  .bird-departed .bird-flight-wing {
+    transform-origin: 11px 9px;
+    animation: bird-spread 1400ms steps(1) 280ms, bird-flap 200ms ease-in-out 420ms 5;
+  }
+  .bird-departed .bird-far-wing { animation-delay: 280ms, 385ms; }
 }
-@keyframes mark-turn {
-  from { transform: rotate(-35deg); }
-  to { transform: rotate(0); }
+@keyframes bird-glance {
+  20%, 80% { transform: rotate(-16deg) scaleX(.8); }
+  90% { transform: none; }
+}
+@keyframes bird-takeoff {
+  0% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
+  9% { transform: translateY(1px) rotate(5deg); animation-timing-function: ease-in; }
+  42% { transform: translate(30px, -23px) rotate(-15deg) scale(.96); }
+  76% { transform: translate(79px, -54px) rotate(-10deg) scale(.84); opacity: 1; }
+  100% { transform: translate(116px, -69px) rotate(-7deg) scale(.75); opacity: 0; }
+}
+@keyframes bird-tuck {
+  11%, 100% { opacity: 0; }
+}
+@keyframes bird-spread {
+  11%, 100% { opacity: 1; }
+}
+@keyframes bird-flap {
+  0%, 100% { transform: rotate(19deg) scaleY(1.08); }
+  50% { transform: rotate(-30deg) scaleY(.72); }
 }
