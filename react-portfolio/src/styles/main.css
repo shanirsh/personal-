@@ -123,28 +123,15 @@ main { position: relative; z-index: 1; }
   main { margin-top: 24px; }
 }
 
-.name-mascot {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  vertical-align: -.14em;
+.name-mark {
+  margin-inline-start: 4px;
+  vertical-align: .13em;
+  color: var(--accent);
 }
-.name-mascot svg { transform-origin: center 85%; }
-@media (prefers-reduced-motion: no-preference) {
-  .name-mascot { animation: mascot-step 700ms 280ms both; }
-  .name-mascot:hover svg { animation: mascot-step 700ms infinite; }
-  .name-mascot:hover .mascot-foot { animation: mascot-footstep 700ms steps(1) infinite; }
-  .name-mascot:hover .mascot-foot-right { animation-delay: -350ms; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  h1:hover .name-mark { animation: mark-turn 360ms ease-out; }
 }
-@keyframes mascot-step {
-  0%, 100% { transform: none; }
-  25% { transform: translate(-1px, -3px) rotate(-13deg); }
-  50% { transform: translateY(1px); }
-  75% { transform: translate(1px, -3px) rotate(13deg); }
-}
-
-@keyframes mascot-footstep {
-  25% { transform: translateY(-2px); }
-  50% { transform: none; }
+@keyframes mark-turn {
+  from { transform: rotate(-35deg); }
+  to { transform: rotate(0); }
 }
