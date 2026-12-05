@@ -38,16 +38,16 @@ body::after {
   pointer-events: none;
   background: url('/images/coastal-dawn.jpg') center 63% / cover no-repeat;
   mask-image: linear-gradient(to bottom, transparent, #000 94%);
-  opacity: .23;
-  filter: saturate(.72);
+  opacity: .26;
+  filter: saturate(.94);
   transform-origin: center bottom;
 }
 @media (max-width: 600px) {
-  body::after { height: 42vh; opacity: .17; }
+  body::after { height: 42vh; opacity: .19; }
 }
 .landscape-filters { position: absolute; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
-  body::after { filter: url('#coastal-breeze') saturate(.72); }
+  body::after { filter: url('#coastal-breeze') saturate(.94); }
 }
 ::selection { color: var(--primary); background: var(--border); }
 main { max-width: 790px; margin: 80px auto 58px; padding: 0 32px; }
