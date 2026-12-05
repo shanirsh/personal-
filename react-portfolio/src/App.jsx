@@ -19,7 +19,19 @@ export default function App() {
     return () => { active = false; };
   }, []);
 
-  return <><PaperAtmosphere /><main>
+  return <>
+    <svg className="landscape-filters" width="0" height="0" aria-hidden="true">
+      <filter id="coastal-breeze" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+        <feFlood floodColor="#808080" result="still" />
+        <feTurbulence type="fractalNoise" baseFrequency=".014 .028" numOctaves="2"
+          seed="8" x="0%" y="68%" width="100%" height="32%" result="wind" />
+        <feComposite in="wind" in2="still" operator="over" result="displacement" />
+        <feDisplacementMap in="SourceGraphic" in2="displacement" scale="1" xChannelSelector="R" yChannelSelector="G">
+          <animate attributeName="scale" values="1;7;2;6;1" dur="9s" repeatCount="indefinite" />
+        </feDisplacementMap>
+      </filter>
+    </svg>
+    <PaperAtmosphere /><main>
     <header>
       <div className="portrait-frame">
         <img ref={portraitRef} className={portraitReady ? 'portrait portrait-ready' : 'portrait'} src="/images/portrait.webp" alt="Shan Irshad" width="180" height="180" fetchPriority="high" />
