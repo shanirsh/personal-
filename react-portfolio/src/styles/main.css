@@ -36,14 +36,14 @@ body::after {
   height: 58vh;
   z-index: -2;
   pointer-events: none;
-  background: url('/images/open-sea.jpg') center 45% / cover no-repeat;
+  background: url('/images/coastal-dawn.jpg') center 63% / cover no-repeat;
   mask-image: linear-gradient(to bottom, transparent, #000 94%);
-  opacity: .34;
-  filter: saturate(.88);
+  opacity: .23;
+  filter: saturate(.72);
   transform-origin: center bottom;
 }
 @media (max-width: 600px) {
-  body::after { height: 42vh; opacity: .23; }
+  body::after { height: 42vh; opacity: .17; }
 }
 @media (prefers-reduced-motion: no-preference) {
   body::after { animation: sea-drift 19s ease-in-out infinite alternate; }
