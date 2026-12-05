@@ -37,7 +37,7 @@ body::after {
   z-index: -2;
   pointer-events: none;
   background: url('/images/coastal-dawn.jpg') center 63% / cover no-repeat;
-  mask-image: linear-gradient(to bottom, transparent, #000 94%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #00000008 16%, #00000024 32%, #00000062 52%, #000000c4 75%, #000 100%);
   opacity: .26;
   filter: saturate(.94);
   transform-origin: center bottom;
