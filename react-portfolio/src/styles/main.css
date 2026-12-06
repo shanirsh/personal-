@@ -171,12 +171,16 @@ main { position: relative; z-index: 1; }
     transform-origin: 14px 7px;
     animation: bird-glance 280ms steps(1);
   }
-  .bird-departed .name-bird { animation: bird-takeoff 1200ms linear 280ms forwards; }
-  .bird-departed .bird-folded-wing,  .bird-departed .bird-feet {
-    animation: bird-tuck 1400ms steps(1) 280ms;
+  .bird-departed .name-bird {
+    animation: bird-exit 1550ms cubic-bezier(.46,.02,.75,.66) 220ms forwards,
+      bird-climb 1550ms cubic-bezier(.36,-.18,.62,.8) 220ms forwards;
   }
-  .bird-departed .bird-flight-wing { animation: bird-launch-wings 1200ms steps(1) 280ms both; }
-  .bird-departed .bird-downstroke { animation-name: bird-launch-downstroke; }
+  .bird-departed .bird-folded-wing, .bird-departed .bird-feet {
+    animation: bird-fold-away 140ms ease-in 230ms forwards;
+  }
+  .bird-departed .bird-flight-wing {
+    animation: bird-open 120ms ease-out 230ms forwards, bird-beat 240ms ease-in-out 230ms 5;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   h1:not(.bird-departed) .bird-head {
@@ -208,56 +212,38 @@ main { position: relative; z-index: 1; }
   20%, 80% { transform: rotate(-16deg) scaleX(.8); }
   90% { transform: none; }
 }
-@keyframes bird-takeoff {
-  0% { transform: none; opacity: 1; }
-  14% { transform: translate(-1px, 2px) rotate(9deg) scale(1.05,.9); animation-timing-function: ease-in; }
-  34% { transform: translate(22px, 5px) rotate(8deg); }
-  62% { transform: translate(54px,-20px) rotate(-23deg) scale(.9); opacity: 1; }
-  100% { transform: translate(clamp(82px,11vw,150px),-61px) rotate(-9deg) scale(.55); opacity: 0; }
+/* Separate horizontal travel and lift so the arc never pauses at waypoints. */
+@keyframes bird-exit {
+  to { transform: translateX(clamp(120px, 24vw, 350px)) rotate(-12deg) scale(.65); }
 }
-@keyframes bird-tuck {
-  11%, 100% { opacity: 0; }
+@keyframes bird-climb {
+  to { translate: 0 calc(-100vh - 24px); }
 }
-/* Swap drawn wing poses so the feather edges stay on the pixel grid. */
-@keyframes bird-launch-wings {
-  0%, 24%, 43% { opacity: 0; }
-  12%, 34%, 53%, 100% { opacity: 1; }
+@keyframes bird-open { to { opacity: 1; } }
+@keyframes bird-fold-away { to { opacity: 0; } }
+.bird-flight-wing { transform-origin: 11px 9px; }
+@keyframes bird-beat {
+  0%, 100% { transform: rotate(8deg) scaleY(1); }
+  50% { transform: rotate(-10deg) scaleY(-.74); }
 }
-@keyframes bird-launch-downstroke {
-  24%, 43% { opacity: 1; }
-  0%, 34%, 53%, 100% { opacity: 0; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   h1:not(.bird-departed) .name-bird {
-    animation: bird-land 1050ms 150ms both;
+    animation: bird-land 1150ms cubic-bezier(.18,.62,.25,1) 100ms both,
+      bird-descend 1150ms cubic-bezier(.24,.8,.65,1) 100ms both;
   }
   h1:not(.bird-departed) .bird-flight-wing {
-    animation: bird-landing-wings 1050ms 150ms steps(1) both;
+    animation: landing-wing 1150ms linear 100ms both, bird-beat 245ms ease-in-out 100ms 4;
   }
-  h1:not(.bird-departed) .bird-downstroke { animation-name: bird-landing-downstroke; }
   h1:not(.bird-departed) .bird-folded-wing,
-  h1:not(.bird-departed) .bird-feet {
-    animation: bird-landing-feet 1050ms 150ms steps(1) both;
-  }
+  h1:not(.bird-departed) .bird-feet { animation: landing-feet 1150ms linear 100ms both; }
 }
 @keyframes bird-land {
-  0% { transform: translate(-105px, -27px) rotate(10deg) scale(.65); opacity: 0; }
-  14% { opacity: 1; }
-  44% { transform: translate(-31px, -3px) rotate(10deg) scale(.92); }
-  67% { transform: translate(-8px, -8px) rotate(-24deg); animation-timing-function: ease-in; }
-  87% { transform: translateY(1px) scale(1.05,.91); animation-timing-function: ease-out; }
-  100% { transform: none; }
+  from { transform: translateX(-104px) rotate(8deg) scale(.82); }
+  to { transform: none; }
 }
-@keyframes bird-landing-wings {
-  0%, 24%, 51% { opacity: 1; }
-  13%, 37%, 87%, 100% { opacity: 0; }
+@keyframes bird-descend {
+  from { translate: 0 -38px; }
+  to { translate: 0 0; }
 }
-@keyframes bird-landing-downstroke {
-  13%, 37% { opacity: 1; }
-  0%, 24%, 51%, 100% { opacity: 0; }
-}
-@keyframes bird-landing-feet {
-  0% { opacity: 0; }
-  87%, 100% { opacity: 1; }
-}
+@keyframes landing-wing { 0%, 75% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes landing-feet { 0%, 75% { opacity: 0; } 95%, 100% { opacity: 1; } }
