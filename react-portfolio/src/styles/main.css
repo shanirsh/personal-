@@ -209,10 +209,11 @@ main { position: relative; z-index: 1; }
   90% { transform: none; }
 }
 @keyframes bird-takeoff {
-  0% { transform: none; opacity: 1; animation-timing-function: ease-in; }
-  12% { transform: translateY(2px) rotate(6deg); animation-timing-function: cubic-bezier(.3,.1,.45,1); }
-  58% { transform: translate(43px, -25px) rotate(-15deg); opacity: 1; animation-timing-function: ease-out; }
-  100% { transform: translate(clamp(62px, 10vw, 140px), -53px) rotate(-5deg) scale(.78); opacity: 0; }
+  0% { transform: none; opacity: 1; }
+  14% { transform: translate(-1px, 2px) rotate(9deg) scale(1.05,.9); animation-timing-function: ease-in; }
+  34% { transform: translate(22px, 5px) rotate(8deg); }
+  62% { transform: translate(54px,-20px) rotate(-23deg) scale(.9); opacity: 1; }
+  100% { transform: translate(clamp(82px,11vw,150px),-61px) rotate(-9deg) scale(.55); opacity: 0; }
 }
 @keyframes bird-tuck {
   11%, 100% { opacity: 0; }
@@ -241,10 +242,11 @@ main { position: relative; z-index: 1; }
   }
 }
 @keyframes bird-land {
-  0% { transform: translate(-78px, -38px) rotate(12deg); opacity: 0; animation-timing-function: ease-out; }
-  24% { opacity: 1; }
-  72% { transform: translate(-9px, -9px) rotate(-15deg); animation-timing-function: ease-out; }
-  91% { transform: translateY(1px) rotate(-3deg); }
+  0% { transform: translate(-105px, -27px) rotate(10deg) scale(.65); opacity: 0; }
+  14% { opacity: 1; }
+  44% { transform: translate(-31px, -3px) rotate(10deg) scale(.92); }
+  67% { transform: translate(-8px, -8px) rotate(-24deg); animation-timing-function: ease-in; }
+  87% { transform: translateY(1px) scale(1.05,.91); animation-timing-function: ease-out; }
   100% { transform: none; }
 }
 @keyframes bird-landing-wings {
