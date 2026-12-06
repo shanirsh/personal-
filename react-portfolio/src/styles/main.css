@@ -43,16 +43,22 @@ body::after {
   transform-origin: center bottom;
 }
 @media (max-width: 600px) {
-  body::after { height: 42vh; opacity: .19; }
+  body { min-height: 100svh; }
+  body::after {
+    position: absolute;
+    height: clamp(200px, 62vw, 340px);
+    opacity: .27;
+    background-position: center 70%;
+  }
 }
 .landscape-filters { position: absolute; pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 601px) and (prefers-reduced-motion: no-preference) {
   body::after { filter: url('#coastal-breeze') saturate(.94); }
 }
 ::selection { color: var(--primary); background: var(--border); }
 main { max-width: 790px; margin: 80px auto 58px; padding: 0 32px; }
 header { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: start; gap: 34px; }
-.portrait-frame { width: 180px; aspect-ratio: 1; margin-top: 3px; }
+.portrait-frame { width: 180px; aspect-ratio: 1; margin-top: 3px; outline: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); outline-offset: 4px; }
 .portrait { display: block; width: 180px; height: 180px; object-fit: cover; object-position: center; border-radius: 0; opacity: 0; }
 h1 { margin: 0 0 20px; font-family: 'Spectral', Georgia, serif; font-size: 34px; line-height: 1.2; font-weight: 400; letter-spacing: .085em; }
 p { margin: 0; font-size: 16px; line-height: 1.72; font-weight: 400; letter-spacing: 0; }
@@ -87,11 +93,20 @@ li { font-size: 16px; line-height: 1.5; }
 .date { color: var(--muted); font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 footer { display: flex; gap: 25px; margin-top: 34px; padding-top: 25px; border-top: 1px solid var(--border); font-size: 16px; }
 @media (max-width: 600px) {
-  main { margin: 28px auto 36px; padding: 0 max(24px, env(safe-area-inset-left)) 0 max(24px, env(safe-area-inset-right)); }
-  header { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .portrait-frame { width: 128px; margin: 0; }
-  .portrait { width: 128px; height: 128px; }
-  h1 { font-size: 31px; letter-spacing: .035em; }
+  main {
+    margin: 0 auto;
+    padding: 38px max(24px, env(safe-area-inset-right)) clamp(116px, 32vw, 190px) max(24px, env(safe-area-inset-left));
+  }
+  header { grid-template-columns: minmax(0, 1fr) auto; gap: 22px 14px; align-items: center; }
+  .header-copy { display: contents; }
+  .portrait-frame {
+    grid-area: 1 / 2;
+    width: clamp(72px, 21vw, 104px);
+    margin: 0 4px 0 0;
+  }
+  .portrait { width: 100%; height: auto; aspect-ratio: 1; }
+  h1 { grid-area: 1 / 1; margin: 0; font-size: clamp(25px, 7.2vw, 34px); letter-spacing: .035em; }
+  .intro-copy { grid-column: 1 / -1; }
   p { font-size: 16px; line-height: 1.75; }
   section { margin-top: 40px; }
   h2 { margin-bottom: 17px; }
@@ -105,8 +120,6 @@ footer { display: flex; gap: 25px; margin-top: 34px; padding-top: 25px; border-t
 }
 @media (max-width: 360px) {
   main { padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
-  .portrait-frame, .portrait { width: 106px; height: 106px; }
-  h1 { font-size: 29px; letter-spacing: .025em; }
   .projects li { grid-template-columns: 74px minmax(0, 1fr); gap: 12px; }
   .connect-links { column-gap: 22px; }
 }
@@ -214,4 +227,33 @@ main { position: relative; z-index: 1; }
 @keyframes bird-flap {
   0%, 100% { transform: rotate(19deg) scaleY(1.08); }
   50% { transform: rotate(-30deg) scaleY(.72); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  h1:not(.bird-departed) .name-bird {
+    animation: bird-land 950ms 100ms both;
+  }
+  h1:not(.bird-departed) .bird-flight-wing {
+    transform-origin: 11px 9px;
+    animation: bird-landing-wings 950ms 100ms steps(1) both, bird-flap 200ms 100ms ease-in-out 4;
+  }
+  h1:not(.bird-departed) .bird-folded-wing,
+  h1:not(.bird-departed) .bird-feet {
+    animation: bird-landing-feet 950ms 100ms steps(1) both;
+  }
+}
+@keyframes bird-land {
+  0% { transform: translate(-72px, -32px) rotate(12deg) scale(.8); opacity: 0; }
+  22% { opacity: 1; }
+  66% { transform: translate(-14px, -10px) rotate(5deg); animation-timing-function: ease-out; }
+  88% { transform: translateY(1px); }
+  100% { transform: none; }
+}
+@keyframes bird-landing-wings {
+  0% { opacity: 1; }
+  86%, 100% { opacity: 0; }
+}
+@keyframes bird-landing-feet {
+  0% { opacity: 0; }
+  86%, 100% { opacity: 1; }
 }
