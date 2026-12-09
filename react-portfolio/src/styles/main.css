@@ -124,38 +124,70 @@ footer { display: flex; gap: 25px; margin-top: 34px; padding-top: 25px; border-t
   .connect-links { column-gap: 22px; }
 }
 .portrait-ready { opacity: 1; }
-@keyframes page-fade-up {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
+
+@keyframes photo-develop {
+  0% { opacity: 0; filter: saturate(0) contrast(.4) brightness(1.6); }
+  40% { opacity: 1; filter: saturate(0) contrast(.7) brightness(1.2); }
+  100% { opacity: 1; filter: saturate(1) contrast(1) brightness(1); }
 }
-@keyframes portrait-arrive {
-  from { opacity: 0; transform: scale(.92); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes ink-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes ink-settle {
+  0% { opacity: 0; filter: blur(3px); }
+  30% { opacity: .6; filter: blur(1.5px); }
+  100% { opacity: 1; filter: blur(0); }
+}
+@keyframes rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .portrait-frame { opacity: 0; }
   .page-ready .portrait-frame {
-    animation: portrait-arrive 600ms cubic-bezier(.2, .65, .3, 1) 100ms both;
+    animation: photo-develop 1200ms cubic-bezier(.25,.46,.45,.94) 80ms both;
   }
-  .header-copy { opacity: 0; }
-  .page-ready .header-copy {
-    animation: page-fade-up 550ms cubic-bezier(.2, .65, .3, 1) 250ms both;
+  .page-ready .portrait-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    animation: ink-reveal 600ms cubic-bezier(.4,0,.2,1) 80ms both reverse;
+    pointer-events: none;
+  }
+  .portrait-frame { position: relative; overflow: hidden; }
+  h1 { clip-path: inset(0 100% 0 0); }
+  .page-ready h1 {
+    animation: ink-reveal 700ms cubic-bezier(.4,0,.2,1) 350ms both;
+  }
+  .page-ready .header-copy { opacity: 1; }
+  .intro-copy { opacity: 0; }
+  .page-ready .intro-copy {
+    animation: ink-settle 800ms cubic-bezier(.25,.46,.45,.94) 600ms both;
   }
   section { opacity: 0; }
   .page-ready section:nth-of-type(1) {
-    animation: page-fade-up 500ms cubic-bezier(.2, .65, .3, 1) 450ms both;
+    animation: ink-settle 650ms cubic-bezier(.25,.46,.45,.94) 900ms both;
   }
   .page-ready section:nth-of-type(2) {
-    animation: page-fade-up 500ms cubic-bezier(.2, .65, .3, 1) 600ms both;
+    animation: ink-settle 650ms cubic-bezier(.25,.46,.45,.94) 1100ms both;
   }
   .page-ready section:nth-of-type(3) {
-    animation: page-fade-up 500ms cubic-bezier(.2, .65, .3, 1) 750ms both;
+    animation: ink-settle 650ms cubic-bezier(.25,.46,.45,.94) 1300ms both;
   }
+  .page-ready h2::before {
+    transform-origin: left;
+    animation: rule-draw 400ms cubic-bezier(.4,0,.2,1) 1000ms both;
+  }
+  .page-ready section:nth-of-type(2) h2::before { animation-delay: 1200ms; }
+  .page-ready section:nth-of-type(3) h2::before { animation-delay: 1400ms; }
   .portrait { transition: opacity 400ms ease-out; }
 }
 @media (prefers-reduced-motion: reduce) {
   a { transition: none; }
-  .portrait-frame, .header-copy, section { opacity: 1; }
+  .portrait-frame, .intro-copy, section { opacity: 1; }
+  h1 { clip-path: none; }
 }
 
 
