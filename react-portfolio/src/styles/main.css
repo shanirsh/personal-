@@ -124,15 +124,39 @@ footer { display: flex; gap: 25px; margin-top: 34px; padding-top: 25px; border-t
   .connect-links { column-gap: 22px; }
 }
 .portrait-ready { opacity: 1; }
-@keyframes intro-arrive {
-  from { opacity: 0; transform: translateY(5px); }
+@keyframes page-fade-up {
+  from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .header-copy { animation: intro-arrive 360ms cubic-bezier(.2, .65, .3, 1) both; }
-  .portrait { transition: opacity 280ms ease-out; }
+@keyframes portrait-arrive {
+  from { opacity: 0; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1); }
 }
-@media (prefers-reduced-motion: reduce) { a { transition: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-frame { opacity: 0; }
+  .page-ready .portrait-frame {
+    animation: portrait-arrive 600ms cubic-bezier(.2, .65, .3, 1) 100ms both;
+  }
+  .header-copy { opacity: 0; }
+  .page-ready .header-copy {
+    animation: page-fade-up 550ms cubic-bezier(.2, .65, .3, 1) 250ms both;
+  }
+  section { opacity: 0; }
+  .page-ready section:nth-of-type(1) {
+    animation: page-fade-up 500ms cubic-bezier(.2, .65, .3, 1) 450ms both;
+  }
+  .page-ready section:nth-of-type(2) {
+    animation: page-fade-up 500ms cubic-bezier(.2, .65, .3, 1) 600ms both;
+  }
+  .page-ready section:nth-of-type(3) {
+    animation: page-fade-up 500ms cubic-bezier(.2, .65, .3, 1) 750ms both;
+  }
+  .portrait { transition: opacity 400ms ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  a { transition: none; }
+  .portrait-frame, .header-copy, section { opacity: 1; }
+}
 
 
 main { position: relative; z-index: 1; }
@@ -157,13 +181,11 @@ main { position: relative; z-index: 1; }
   main { margin-top: 24px; }
 }
 
-.bird-perch { position: relative; }
+.bird-perch { position: relative; cursor: default; padding: 0 4px 0 0; }
 .name-bird {
   position: absolute;
-  /* Align the sprite’s feet with the ascender, inside the letter spacing. */
   left: calc(.46em - 11px);
   bottom: calc(76% - 1px);
-  pointer-events: none;
 }
 .bird-flight-wing { opacity: 0; }
 .bird-flight-wing { transform-origin: 11px 9px; }
@@ -220,3 +242,21 @@ main { position: relative; z-index: 1; }
 }
 @keyframes landing-wing { 0%, 68% { opacity: 1; } 88%, 100% { opacity: 0; } }
 @keyframes landing-feet { 0%, 68% { opacity: 0; } 88%, 100% { opacity: 1; } }
+
+@keyframes bird-startle {
+  0% { transform: none; }
+  15% { transform: translateY(-3px) rotate(-14deg); }
+  35% { transform: translateY(-1px) rotate(-8deg); }
+  55% { transform: translateY(-2px) rotate(-11deg); }
+  75% { transform: translateY(0) rotate(-4deg); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bird-startled .bird-head {
+    animation: bird-startle 650ms cubic-bezier(.3,.6,.4,1) both !important;
+  }
+  .bird-startled .bird-eye {
+    animation: none !important;
+    opacity: 1;
+  }
+}

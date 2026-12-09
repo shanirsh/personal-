@@ -8,14 +8,12 @@ const writing = []; // { title, url, date }
 export default function App() {
   const evalPost = writing.find(({ title }) => /agent eval/i.test(title));
   const portraitRef = useRef(null);
-  const [portraitReady, setPortraitReady] = useState(false);
+  const [pageReady, setPageReady] = useState(false);
+
+  const onPortraitReady = () => setPageReady(true);
 
   useEffect(() => {
-    let active = true;
-    portraitRef.current.decode().then(() => {
-      if (active) setPortraitReady(true);
-    }).catch(() => {});
-    return () => { active = false; };
+    if (portraitRef.current?.complete) setPageReady(true);
   }, []);
 
   return <>
@@ -30,13 +28,13 @@ export default function App() {
         </feDisplacementMap>
       </filter>
     </svg>
-    <PaperAtmosphere /><main>
+    <PaperAtmosphere /><main className={pageReady ? 'page-ready' : ''}>
     <header>
       <div className="portrait-frame">
-        <img ref={portraitRef} className={portraitReady ? 'portrait portrait-ready' : 'portrait'} src="/images/portrait.webp" alt="Shan Irshad" width="180" height="180" fetchPriority="high" />
+        <img ref={portraitRef} className={pageReady ? 'portrait portrait-ready' : 'portrait'} src="/images/portrait.webp" alt="Shan Irshad" width="180" height="180" fetchPriority="high" onLoad={onPortraitReady} onError={onPortraitReady} />
       </div>
       <div className="header-copy">
-        <h1>Shan Irsha<span className="bird-perch">d
+        <h1>Shan Irsha<span className="bird-perch" onMouseEnter={e => e.currentTarget.classList.add('bird-startled')} onMouseLeave={e => e.currentTarget.classList.remove('bird-startled')}>d
           <svg className="name-bird" viewBox="0 0 20 16" width="20" height="16" shapeRendering="crispEdges" aria-hidden="true">
             <path className="bird-flight-wing bird-far-wing" fill="#46525b" d="M10 9V5h1V3h1V1h2v5h-1v3z" />
             <path fill="#202428" d="M1 13v-2h2v-1h2V9h2V8h2V7h7v3h-1v2h-2v1H7v-1H4v1z" />
