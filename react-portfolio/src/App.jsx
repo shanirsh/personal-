@@ -7,8 +7,6 @@ const writing = []; // { title, url, date }
 
 export default function App() {
   const evalPost = writing.find(({ title }) => /agent eval/i.test(title));
-  const [birdDeparted, setBirdDeparted] = useState(false);
-  const crowLanded = useRef(false);
   const portraitRef = useRef(null);
   const [portraitReady, setPortraitReady] = useState(false);
 
@@ -38,8 +36,8 @@ export default function App() {
         <img ref={portraitRef} className={portraitReady ? 'portrait portrait-ready' : 'portrait'} src="/images/portrait.webp" alt="Shan Irshad" width="180" height="180" fetchPriority="high" />
       </div>
       <div className="header-copy">
-        <h1 className={birdDeparted ? "bird-departed" : undefined} onMouseEnter={() => { if (crowLanded.current) setBirdDeparted(true); }}>Shan Irsha<span className="bird-perch">d
-          <svg onAnimationEnd={event => { if (event.animationName === "bird-land") crowLanded.current = true; }} className="name-bird" viewBox="0 0 20 16" width="20" height="16" shapeRendering="crispEdges" aria-hidden="true">
+        <h1>Shan Irsha<span className="bird-perch">d
+          <svg className="name-bird" viewBox="0 0 20 16" width="20" height="16" shapeRendering="crispEdges" aria-hidden="true">
             <path className="bird-flight-wing bird-far-wing" fill="#46525b" d="M10 9V5h1V3h1V1h2v5h-1v3z" />
             <path fill="#202428" d="M1 13v-2h2v-1h2V9h2V8h2V7h7v3h-1v2h-2v1H7v-1H4v1z" />
             <path className="bird-folded-wing" fill="#3c4851" d="M6 10h2V9h2V8h3v2h-2v1H6z" />

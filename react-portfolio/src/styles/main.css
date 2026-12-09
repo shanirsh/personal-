@@ -166,33 +166,27 @@ main { position: relative; z-index: 1; }
   pointer-events: none;
 }
 .bird-flight-wing { opacity: 0; }
+.bird-flight-wing { transform-origin: 11px 9px; }
 @media (prefers-reduced-motion: no-preference) {
-  .bird-departed .bird-head {
+  .bird-head {
     transform-origin: 14px 7px;
-    animation: bird-glance 280ms steps(1);
+    animation: bird-look-around 6s steps(1, end) 2.4s infinite;
   }
-  .bird-departed .name-bird {
-    animation: bird-exit 1550ms cubic-bezier(.46,.02,.75,.66) 220ms forwards,
-      bird-climb 1550ms cubic-bezier(.36,-.18,.62,.8) 220ms forwards;
+  .bird-jaw {
+    animation: bird-caw 6s steps(1, end) 2.4s infinite;
   }
-  .bird-departed .bird-folded-wing, .bird-departed .bird-feet {
-    animation: bird-fold-away 140ms ease-in 230ms forwards;
+  .bird-eye {
+    animation: bird-blink 6s steps(1, end) 2.4s infinite;
   }
-  .bird-departed .bird-flight-wing {
-    animation: bird-open 120ms ease-out 230ms forwards, bird-beat 240ms ease-in-out 230ms 5;
+  .name-bird {
+    animation: bird-land 1800ms cubic-bezier(.22,.68,.35,1) 300ms both,
+      bird-descend 1800ms cubic-bezier(.3,.82,.5,1) 300ms both;
   }
-}
-@media (prefers-reduced-motion: no-preference) {
-  h1:not(.bird-departed) .bird-head {
-    transform-origin: 14px 7px;
-    animation: bird-look-around 6s steps(1, end) infinite;
+  .bird-flight-wing {
+    animation: landing-wing 1800ms linear 300ms both, bird-beat 220ms ease-in-out 300ms 7;
   }
-  h1:not(.bird-departed) .bird-jaw {
-    animation: bird-caw 6s steps(1, end) infinite;
-  }
-  h1:not(.bird-departed) .bird-eye {
-    animation: bird-blink 6s steps(1, end) infinite;
-  }
+  .bird-folded-wing,
+  .bird-feet { animation: landing-feet 1800ms linear 300ms both; }
 }
 @keyframes bird-look-around {
   24%, 68% { transform: translateY(-1px) rotate(-9deg); }
@@ -208,42 +202,21 @@ main { position: relative; z-index: 1; }
   38%, 81% { opacity: 0; }
   40%, 83% { opacity: 1; }
 }
-@keyframes bird-glance {
-  20%, 80% { transform: rotate(-16deg) scaleX(.8); }
-  90% { transform: none; }
-}
-/* Separate horizontal travel and lift so the arc never pauses at waypoints. */
-@keyframes bird-exit {
-  to { transform: translateX(clamp(120px, 24vw, 350px)) rotate(-12deg) scale(.65); }
-}
-@keyframes bird-climb {
-  to { translate: 0 calc(-100vh - 24px); }
-}
-@keyframes bird-open { to { opacity: 1; } }
-@keyframes bird-fold-away { to { opacity: 0; } }
-.bird-flight-wing { transform-origin: 11px 9px; }
 @keyframes bird-beat {
   0%, 100% { transform: rotate(8deg) scaleY(1); }
   50% { transform: rotate(-10deg) scaleY(-.74); }
 }
-@media (prefers-reduced-motion: no-preference) {
-  h1:not(.bird-departed) .name-bird {
-    animation: bird-land 1150ms cubic-bezier(.18,.62,.25,1) 100ms both,
-      bird-descend 1150ms cubic-bezier(.24,.8,.65,1) 100ms both;
-  }
-  h1:not(.bird-departed) .bird-flight-wing {
-    animation: landing-wing 1150ms linear 100ms both, bird-beat 245ms ease-in-out 100ms 4;
-  }
-  h1:not(.bird-departed) .bird-folded-wing,
-  h1:not(.bird-departed) .bird-feet { animation: landing-feet 1150ms linear 100ms both; }
-}
 @keyframes bird-land {
-  from { transform: translateX(-104px) rotate(8deg) scale(.82); }
-  to { transform: none; }
+  0% { transform: translateX(clamp(-220px, -28vw, -160px)) rotate(12deg) scale(.6); }
+  70% { transform: translateX(-8px) rotate(-3deg) scale(1.02); }
+  85% { transform: translateX(2px) rotate(1deg) scale(1); }
+  100% { transform: none; }
 }
 @keyframes bird-descend {
-  from { translate: 0 -38px; }
-  to { translate: 0 0; }
+  0% { translate: 0 -90px; }
+  60% { translate: 0 -12px; }
+  80% { translate: 0 2px; }
+  100% { translate: 0 0; }
 }
-@keyframes landing-wing { 0%, 75% { opacity: 1; } 95%, 100% { opacity: 0; } }
-@keyframes landing-feet { 0%, 75% { opacity: 0; } 95%, 100% { opacity: 1; } }
+@keyframes landing-wing { 0%, 68% { opacity: 1; } 88%, 100% { opacity: 0; } }
+@keyframes landing-feet { 0%, 68% { opacity: 0; } 88%, 100% { opacity: 1; } }
