@@ -34,18 +34,18 @@ export default function App() {
         <img ref={portraitRef} className={pageReady ? 'portrait portrait-ready' : 'portrait'} src="/images/portrait.webp" alt="Shan Irshad" width="180" height="180" fetchPriority="high" onLoad={onPortraitReady} onError={onPortraitReady} />
       </div>
       <div className="header-copy">
-        <h1>Shan Irsha<span className="bird-perch" onMouseEnter={e => e.currentTarget.classList.add('bird-startled')} onMouseLeave={e => e.currentTarget.classList.remove('bird-startled')}>d
-          <svg className="name-bird" viewBox="0 0 20 16" width="20" height="16" shapeRendering="crispEdges" aria-hidden="true">
+        <h1>Shan Irsha<span className="bird-perch">d
+          <svg className="name-bird" viewBox="0 0 20 16" width="20" height="16" aria-hidden="true">
             <path className="bird-flight-wing bird-far-wing" fill="#46525b" d="M10 9V5h1V3h1V1h2v5h-1v3z" />
             <path fill="#202428" d="M1 13v-2h2v-1h2V9h2V8h2V7h7v3h-1v2h-2v1H7v-1H4v1z" />
             <path className="bird-folded-wing" fill="#3c4851" d="M6 10h2V9h2V8h3v2h-2v1H6z" />
             <path className="bird-flight-wing bird-near-wing" fill="#252b31" d="M12 9h-2v2H7V9H5V7H3V5H1V2h3v1h2v1h2v2h2v1h2z" />
             <path className="bird-feet" fill="#554d43" d="M9 12h1v3H8v-1h1zm4 0h1v3h-2v-1h1z" />
-            <g className="bird-head">
+            <g className="bird-perk"><g className="bird-head">
               <path fill="#202428" d="M11 8V5h1V3h4v1h1v1h3v1h-3v2h-2v1h-3V8z" />
               <path className="bird-jaw" fill="#303a41" d="M16 6h3v1h-3z" />
               <path className="bird-eye" fill="#e6dac1" d="M15 4h1v1h-1z" />
-            </g>
+            </g></g>
           </svg>
         </span></h1>
         <div className="intro-copy">
