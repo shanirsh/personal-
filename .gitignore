@@ -38,3 +38,7 @@ server/
 
 # Local Netlify folder
 .netlify
+
+# Local tool config and caches
+.claude/
+.vite/

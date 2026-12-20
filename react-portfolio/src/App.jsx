@@ -1,20 +1,13 @@
-import { products } from './data/portfolio';
-import { useEffect, useRef, useState } from 'react';
+import { products, writing } from './data/portfolio';
+import { useState } from 'react';
 import './styles/main.css';
 import PaperAtmosphere from './ui/PaperAtmosphere';
 
-const writing = []; // { title, url, date }
-
 export default function App() {
   const evalPost = writing.find(({ title }) => /agent eval/i.test(title));
-  const portraitRef = useRef(null);
   const [pageReady, setPageReady] = useState(false);
 
   const onPortraitReady = () => setPageReady(true);
-
-  useEffect(() => {
-    if (portraitRef.current?.complete) setPageReady(true);
-  }, []);
 
   return <>
     <svg className="landscape-filters" width="0" height="0" aria-hidden="true">
@@ -31,7 +24,7 @@ export default function App() {
     <PaperAtmosphere /><main className={pageReady ? 'page-ready' : ''}>
     <header>
       <div className="portrait-frame">
-        <img ref={portraitRef} className={pageReady ? 'portrait portrait-ready' : 'portrait'} src="/images/portrait.webp" alt="Shan Irshad" width="180" height="180" fetchPriority="high" onLoad={onPortraitReady} onError={onPortraitReady} />
+        <img className={pageReady ? 'portrait portrait-ready' : 'portrait'} src="/images/portrait.webp" alt="Shan Irshad" width="180" height="180" fetchPriority="high" onLoad={onPortraitReady} onError={onPortraitReady} />
       </div>
       <div className="header-copy">
         <h1>Shan Irsha<span className="bird-perch">d
