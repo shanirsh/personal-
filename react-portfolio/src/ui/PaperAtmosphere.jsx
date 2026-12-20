@@ -238,6 +238,7 @@ export default function PaperAtmosphere() {
       const formationSettle = 1 - Math.exp(-stepDuration / 350);
       if (!freeze) formation = snap ? Number(Boolean(shape))
         : formation + (Number(Boolean(shape)) - formation) * formationSettle;
+      if (!shape && formation < 0.002 && grains[0].x !== null) return;
       const scattering = Math.sin(formation * Math.PI) * 9;
 
       // Soft pigment currents gradually take on the hovered brand’s colors.
