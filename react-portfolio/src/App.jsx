@@ -50,7 +50,7 @@ export default function App() {
         </span></h1>
         <div className="intro-copy">
           <p>i’m working on {evalPost ? <a href={evalPost.url}>agent reliability</a> : 'agent reliability'}: evals, rl environments, and safety. specifically, how to verify long-horizon agent tasks and bound what an agent can do without oversight.</p>
-          <p className="intro-split"><span className="intro-label">previously</span><span>incident triage and automation at <a href="https://www.mastercard.com/">mastercard</a>, language and vision models at <a href="https://www.nutrifyai.app/">nutrify&#160;ai</a>.</span><span className="intro-label">currently</span><span>product at <a href="https://www.capitalone.com/">capital one</a>, and early stage investing at <a href="https://www.lvlup.vc/">lvlup ventures</a>.</span></p>
+          <p><span className="intro-label">previously</span> incident triage and automation at <a href="https://www.mastercard.com/">mastercard</a>, language and vision models at <a href="https://www.nutrifyai.app/">nutrify&#160;ai</a>. <span className="intro-label">currently</span> product at <a href="https://www.capitalone.com/">capital one</a>, and early stage investing at <a href="https://www.lvlup.vc/">lvlup ventures</a>.</p>
           <p>i studied computer science at <a href="https://www.utdallas.edu/">ut dallas</a>.</p>
         </div>
       </div>
