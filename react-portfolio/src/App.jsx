@@ -42,9 +42,9 @@ export default function App() {
           </svg>
         </span></h1>
         <div className="intro-copy">
-          <p>lately i’ve been building rl environments to {evalPost ? <a href={evalPost.url}>stress-test coding agents</a> : 'stress-test coding agents'} on multi-step tasks.</p>
-          <p>i work in product at <a href="https://www.capitalone.com/">capital one</a> and help evaluate early stage startups at <a href="https://www.lvlup.vc/">lvlup ventures</a>.</p>
-          <p>before that, i helped automate incident triage at <a href="https://www.mastercard.com/">mastercard</a> and worked on nutrition tracking at <a href="https://www.nutrifyai.app/">nutrify&#160;ai</a>.</p>
+          <p>lately i’ve been building evals that {evalPost ? <a href={evalPost.url}>run coding agents on real bug fixes</a> : 'run coding agents on real bug fixes'} and measure cost and correctness.</p>
+          <p>i work in product at <a href="https://www.capitalone.com/">capital one</a> and help evaluate early-stage startups at <a href="https://www.lvlup.vc/">lvlup ventures</a>.</p>
+          <p>before that, i helped automate incident triage at <a href="https://www.mastercard.com/">mastercard</a> and built language and vision models for nutrition tracking at <a href="https://www.nutrifyai.app/">nutrify&#160;ai</a>.</p>
           <p>i studied computer science at <a href="https://www.utdallas.edu/">ut dallas</a>.</p>
         </div>
       </div>
